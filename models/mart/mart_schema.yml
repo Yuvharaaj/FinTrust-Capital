@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fact_loans
+    description: "Master fact table for all disbursed loans."
+    columns:
+      - name: loan_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+      - name: outstanding_amount
+        tests:
+          - no_negative_outstanding

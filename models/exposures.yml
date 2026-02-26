@@ -1,0 +1,12 @@
+version: 2
+
+exposures:
+  - name: portfolio_dashboard
+    type: dashboard
+    maturity: high
+    description: "Executive dashboard tracking portfolio risk metrics."
+    depends_on:
+      - ref('fact_portfolio_daily')
+    owner:
+      name: Chief Risk Officer
+      email: cro@fintrust.com

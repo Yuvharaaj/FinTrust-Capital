@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: LENDING_RAW
+    description: "Used for getting data from the raw"
+    database: FINTRUST_RAW
+    schema: LENDING_RAW
+
+    config:
+      freshness:
+        warn_after: {count: 12, period: hour}
+        error_after: {count: 24, period: hour}
+
+    tables:
+      - name: LOAN_APPLICATIONS
+        description: "Raw loan applications data, one row per application."
+        config:
+          loaded_at_field: etl_loaded_at
+          freshness:
+            warn_after: {count: 6, period: hour}
+            error_after: {count: 12, period: hour}
+
+        columns:
+          - name: APPLICATION_ID
+            description: "The primary key for loan_applications."
+            tests:
+              - unique
+              - not_null
+
+          - name: LOAN_TYPE
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ['Auto Loans', 'Personal Loans', 'Small Business Loans']
+
+      - name: LOANS
+        description: "Raw Loans disbursed data."
+        config:
+          loaded_at_field: etl_loaded_at
+
+        columns:
+          - name: LOAN_ID
+            tests:
+              - unique
+              - not_null
+
+      - name: EMI_SCHEDULE
+        description: "Raw EMI scheduled data."
+        config:
+          loaded_at_field: etl_loaded_at
+
+        columns:
+          - name: EMI_ID
+            tests:
+              - unique
+              - not_null
+
+      - name: REPAYMENTS
+        description: "Raw repayments data."
+        config:
+          loaded_at_field: etl_loaded_at
+
+        columns:
+          - name: PAYMENT_ID
+            tests:
+              - unique
+              - not_null
+
+      - name: DEFAULTS
+        description: "Raw defaults data."
+        config:
+          loaded_at_field: etl_loaded_at
+
+        columns:
+          - name: LOAN_ID
+            tests:
+              - unique
+              - not_null
